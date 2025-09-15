@@ -1,0 +1,19 @@
+<input type="text" [(ngModel)]="searchTerm" placeholder="Search products..." class="form-control" />
+
+<ul>
+  <li *ngFor="let product of filteredProducts()">
+    {{ product.name }}
+    <ul>
+      <li>Price: {{product.price}}</li>
+      <li>Description: {{product.description}}</li>
+      <li>
+        <a routerLink="/cart" [queryParams]="{id: product.id, name: product.name, price: product.price}">
+          Add to Cart
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="['/description', product.id]" class="btn btn-dark">View product</a>
+      </li>
+    </ul>
+  </li>
+</ul>
